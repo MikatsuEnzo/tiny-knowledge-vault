@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "build:web": "tsc --noEmit && vite build",
-    "build:android": "npm run build:web && cap sync android && node scripts/android-build.mjs"
+    "build:android": "npm run build:web && cap sync android && npx --yes @capacitor/assets generate --android && node scripts/android-build.mjs"
   },
   "dependencies": {
     "@capacitor/app": "^8.1.2",
