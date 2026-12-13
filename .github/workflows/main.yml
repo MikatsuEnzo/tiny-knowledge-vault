@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -11,6 +12,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: tiny-knowledge-vault-github-actions
+
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -27,7 +33,7 @@ jobs:
           java-version: '21'
 
       - name: Set up Android SDK
-        - uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
@@ -42,6 +48,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: tiny-knowledge-vault-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: tiny-knowledge-vault-github-actions/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
