@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 
 const config: CapacitorConfig = {
   appId: 'com.tinyknowledgevault.app',
-  appName: 'Tiny Knowledge Vault',
+  appName: 'Thư Viện của Chúa',
   webDir: 'dist',
   backgroundColor: '#0e1013',
   server: {
