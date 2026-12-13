@@ -40,6 +40,9 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+        
+      - name: Generate Android icons
+        run: npx --yes @capacitor/assets generate --android
 
       - name: Build debug APK
         run: npm run build:android
